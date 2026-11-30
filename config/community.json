@@ -1,0 +1,17 @@
+{
+  "name": "创作伙伴",
+  "workspace": "创作者内容管理系统",
+  "accent": "#155f51",
+  "pointsLabel": "创作积分",
+  "projects": [
+    { "key": "studio", "name": "创作工作室" }
+  ],
+  "rule": {
+    "minimumLikes": 20,
+    "fixedTierMaxLikes": 100,
+    "fixedTierPoints": 10,
+    "likesDivisor": 10,
+    "maximumPoints": 300,
+    "submissionWindowDays": 14
+  }
+}

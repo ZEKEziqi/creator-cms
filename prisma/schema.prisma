@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Status {
+  PROCESSING
+  APPROVED
+  REJECTED
+}
+
+model Member {
+  id           String @id @default(cuid())
+  login        String @unique
+  displayName  String
+  projectKey   String @default("studio")
+  platform     String
+  authorId     String
+  passwordHash String
+  balance      Int    @default(0)
+  sessions     Session[]
+  videos       Video[]
+  entries      Ledger[]
+  @@unique([platform, authorId])
+  @@index([projectKey, balance])
+}
+
+model Session {
+  digest    String   @id
+  memberId  String
+  expiresAt DateTime
+  member    Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  @@index([expiresAt])
+}
+
+model Video {
+  id          String   @id @default(cuid())
+  memberId    String
+  requestKey  String
+  platform    String
+  photoId     String
+  status      Status   @default(PROCESSING)
+  snapshot    Json
+  reason      String?
+  likes       Int?
+  points      Int      @default(0)
+  createdAt   DateTime @default(now())
+  retryAt     DateTime @default(now())
+  retries     Int      @default(0)
+  member      Member   @relation(fields: [memberId], references: [id])
+  entry       Ledger?
+  audit       Audit?
+  @@unique([memberId, requestKey])
+  @@index([status, retryAt])
+  @@index([memberId, createdAt])
+}
+
+model Ledger {
+  id           String @id @default(cuid())
+  memberId     String
+  videoId      String @unique
+  amount       Int
+  balanceAfter Int
+  createdAt    DateTime @default(now())
+  member       Member @relation(fields: [memberId], references: [id])
+  video        Video @relation(fields: [videoId], references: [id])
+}
+
+model Audit {
+  id        String   @id @default(cuid())
+  videoId   String   @unique
+  decision  Status
+  evidence  Json
+  createdAt DateTime @default(now())
+  video     Video @relation(fields: [videoId], references: [id])
+}

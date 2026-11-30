@@ -1,0 +1,15 @@
+**
+!app/
+!app/**
+!lib/
+!lib/**
+!config/
+!config/community.json
+!prisma/
+!prisma/**
+!scripts/
+!scripts/member.ts
+!worker.ts
+!package*.json
+!tsconfig.json
+!next.config.mjs

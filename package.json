@@ -1,0 +1,47 @@
+{
+  "name": "creator-cms",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "lint": "prisma generate && tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "db:deploy": "prisma migrate deploy",
+    "db:generate": "prisma generate",
+    "member:add": "tsx scripts/member.ts",
+    "demo:member": "tsx scripts/member.ts --demo",
+    "worker": "tsx worker.ts",
+    "setup": "node scripts/setup.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "argon2": "0.41.1",
+    "bullmq": "5.80.11",
+    "dotenv": "16.6.1",
+    "ioredis": "5.11.1",
+    "next": "16.4.6",
+    "prisma": "6.19.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "tsx": "4.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "deepmerge-ts": "8.0.0",
+    "effect": "^3.22.1",
+    "source-map-js": "^1.2.2",
+    "postcss": "^8.5.25"
+  }
+}
