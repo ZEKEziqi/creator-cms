@@ -1,0 +1,52 @@
+name: creator-points
+x-runtime: &runtime
+  DATABASE_URL: postgresql://creator:${POSTGRES_PASSWORD:?Run npm run setup first}@postgres:5432/creator_points
+  REDIS_URL: redis://redis:6379
+  APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+  VIDEO_SOURCE: ${VIDEO_SOURCE:-demo}
+  VIDEO_PROVIDER_URL: ${VIDEO_PROVIDER_URL:-}
+  VIDEO_PROVIDER_TOKEN: ${VIDEO_PROVIDER_TOKEN:-}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: creator_points
+      POSTGRES_USER: creator
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run npm run setup first}
+    ports: ["127.0.0.1:15432:5432"]
+    volumes: [points-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U creator -d creator_points"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    ports: ["127.0.0.1:16379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build: {context: ., target: worker}
+    environment: *runtime
+    command: ["npm", "run", "db:deploy"]
+    depends_on:
+      postgres: {condition: service_healthy}
+  app:
+    build: {context: ., target: app}
+    environment: *runtime
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+  worker:
+    build: {context: ., target: worker}
+    environment: *runtime
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+volumes:
+  points-data: {}

@@ -1,0 +1,24 @@
+{
+  "name": "星桥直播公会",
+  "workspace": "直播切片工作台",
+  "pointsLabel": "贡献分",
+  "accent": "#205a82",
+  "rule": {
+    "minimumLikes": 30,
+    "fixedTierMaxLikes": 100,
+    "fixedTierPoints": 12,
+    "likesDivisor": 8,
+    "maximumPoints": 400,
+    "submissionWindowDays": 10
+  },
+  "projects": [
+    {
+      "key": "studio",
+      "name": "音乐直播组"
+    },
+    {
+      "key": "talk",
+      "name": "聊天直播组"
+    }
+  ]
+}

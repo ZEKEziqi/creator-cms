@@ -1,0 +1,32 @@
+{
+  "name": "青屿内容机构",
+  "workspace": "创作者项目中心",
+  "pointsLabel": "项目积分",
+  "accent": "#593d83",
+  "rule": {
+    "minimumLikes": 50,
+    "fixedTierMaxLikes": 200,
+    "fixedTierPoints": 20,
+    "likesDivisor": 10,
+    "maximumPoints": 500,
+    "submissionWindowDays": 14
+  },
+  "projects": [
+    {
+      "key": "studio",
+      "name": "生活方式项目"
+    },
+    {
+      "key": "food",
+      "name": "美食内容项目",
+      "rule": {
+        "minimumLikes": 80,
+        "fixedTierMaxLikes": 200,
+        "fixedTierPoints": 30,
+        "likesDivisor": 8,
+        "maximumPoints": 800,
+        "submissionWindowDays": 21
+      }
+    }
+  ]
+}
