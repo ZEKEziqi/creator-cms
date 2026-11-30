@@ -1,0 +1,20 @@
+name: Verify framework
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run setup
+      - run: docker compose config --quiet && docker compose up -d --wait postgres redis
+      - run: npm run db:deploy
+      - run: npm run lint && npm test && RUN_DB_TESTS=1 npm test
+      - run: npm run build && npm audit --omit=dev
+      - run: docker compose build app worker
